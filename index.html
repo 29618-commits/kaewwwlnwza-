@@ -6,351 +6,341 @@
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ระบบรายการยืมอุปกรณ์</title>
+<title>ระบบรายการยืมอุปกรณ์</title>
 
-    <style>
+<style>
 
-        * { box-sizing: border-box; }
+* { box-sizing: border-box; }
 
-        body {
+body {
 
-            margin: 0;
+    margin: 0;
 
-            padding: 20px;
+    padding: 20px;
 
-            font-family: Arial, sans-serif;
+    font-family: Arial, sans-serif;
 
-            background: #f4f6fb;
+    background: #f4f6fb;
 
-            color: #263247;
+    color: #263247;
 
-        }
+}
 
-        .container {
+.container {
 
-            max-width: 1100px;
+    max-width: 1100px;
 
-            margin: auto;
+    margin: auto;
 
-        }
+}
 
-        .header {
+.header {
 
-            background: white;
+    background: white;
 
-            padding: 24px;
+    padding: 24px;
 
-            border-radius: 14px;
+    border-radius: 14px;
 
-            margin-bottom: 20px;
+    margin-bottom: 20px;
 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 
-        }
+}
 
-        h1 {
+h1 { margin: 0 0 8px; font-size: 25px; }
 
-            margin: 0 0 8px;
+.subtitle { color: #718096; font-size: 14px; }
 
-            font-size: 25px;
+.toolbar {
 
-        }
+    display: flex;
 
-        .subtitle {
+    justify-content: space-between;
 
-            color: #718096;
+    align-items: center;
 
-            font-size: 14px;
+    gap: 12px;
 
-        }
+    margin-bottom: 15px;
 
-        .toolbar {
+    flex-wrap: wrap;
 
-            display: flex;
+}
 
-            justify-content: space-between;
+.count { font-size: 15px; font-weight: bold; }
 
-            align-items: center;
+button {
 
-            gap: 12px;
+    border: none;
 
-            margin-bottom: 15px;
+    background: #4263eb;
 
-            flex-wrap: wrap;
+    color: white;
 
-        }
+    padding: 11px 18px;
 
-        .count {
+    border-radius: 8px;
 
-            font-size: 15px;
+    cursor: pointer;
 
-            font-weight: bold;
+    font-size: 14px;
 
-        }
+}
 
-        button {
+button:hover { background: #304fc5; }
 
-            border: none;
+button:disabled {
 
-            background: #4263eb;
+    opacity: 0.6;
 
-            color: white;
+    cursor: not-allowed;
 
-            padding: 11px 18px;
+}
 
-            border-radius: 8px;
+.form-card {
 
-            cursor: pointer;
+    background: white;
 
-            font-size: 14px;
+    padding: 20px;
 
-        }
+    border-radius: 14px;
 
-        button:hover { background: #304fc5; }
+    margin-bottom: 20px;
 
-        button:disabled {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 
-            opacity: 0.6;
+}
 
-            cursor: not-allowed;
+.form-card h2 { margin: 0 0 18px; font-size: 19px; }
 
-        }
+.form-group { margin-bottom: 15px; }
 
-        /* ฟอร์มเพิ่มรายการยืม */
+.form-group label {
 
-        .form-card {
+    display: block;
 
-            background: white;
+    margin-bottom: 7px;
 
-            padding: 20px;
+    font-size: 14px;
 
-            border-radius: 14px;
+    font-weight: bold;
 
-            margin-bottom: 20px;
+}
 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+.form-group input {
 
-        }
+    width: 100%;
 
-        .form-card h2 {
+    padding: 12px;
 
-            margin: 0 0 18px;
+    border: 1px solid #d5dbea;
 
-            font-size: 19px;
+    border-radius: 8px;
 
-        }
+    font-size: 14px;
 
-        .form-group {
+    outline: none;
 
-            margin-bottom: 15px;
+}
 
-        }
+.form-group input:focus { border-color: #4263eb; }
 
-        .form-group label {
+.field-error {
 
-            display: block;
+    display: block;
 
-            margin-bottom: 7px;
+    color: #dc2626;
 
-            font-size: 14px;
+    font-size: 13px;
 
-            font-weight: bold;
+    margin-top: 5px;
 
-        }
+}
 
-        .form-group input {
+.form-message { margin-top: 12px; font-size: 14px; }
 
-            width: 100%;
+.cancel-btn { background: #718096; }
 
-            padding: 12px;
+.cancel-btn:hover { background: #526174; }
 
-            border: 1px solid #d5dbea;
+.table-card {
 
-            border-radius: 8px;
+    background: white;
 
-            font-size: 14px;
+    border-radius: 14px;
 
-            outline: none;
+    padding: 15px;
 
-        }
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 
-        .form-group input:focus {
+    width: 100%;
 
-            border-color: #4263eb;
+}
 
-        }
+.table-wrapper {
 
-        .field-error {
+    width: 100%;
 
-            display: block;
+    overflow-x: auto;
 
-            color: #dc2626;
+    -webkit-overflow-scrolling: touch;
 
-            font-size: 13px;
+}
 
-            margin-top: 5px;
+table {
 
-            min-height: 0;
+    width: 100%;
 
-        }
+    min-width: 850px;
 
-        .form-message {
+    border-collapse: collapse;
 
-            margin-top: 12px;
+    text-align: left;
 
-            font-size: 14px;
+}
 
-        }
+th, td {
 
-        .table-card {
+    padding: 14px 12px;
 
-            background: white;
+    border-bottom: 1px solid #edf0f5;
 
-            border-radius: 14px;
+    font-size: 14px;
 
-            padding: 15px;
+    white-space: nowrap;
 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
 
-            width: 100%;
+th {
 
-        }
+    background: #f7f8fc;
 
-        .table-wrapper {
+    color: #536179;
 
-            width: 100%;
+    font-weight: bold;
 
-            overflow-x: auto;
+}
 
-            -webkit-overflow-scrolling: touch;
+tr:hover td { background: #fafbff; }
 
-        }
+.status {
 
-        table {
+    display: inline-block;
 
-            width: 100%;
+    padding: 5px 11px;
 
-            min-width: 650px;
+    border-radius: 20px;
 
-            border-collapse: collapse;
+    font-size: 12px;
 
-            text-align: left;
+}
 
-        }
+.borrowed {
 
-        th, td {
+    background: #fff0d9;
 
-            padding: 14px 12px;
+    color: #b66a00;
 
-            border-bottom: 1px solid #edf0f5;
+}
 
-            font-size: 14px;
+.returned {
 
-            white-space: nowrap;
+    background: #dcfce7;
 
-        }
+    color: #16803c;
 
-        th {
+}
 
-            background: #f7f8fc;
+.action-buttons {
 
-            color: #536179;
+    display: flex;
 
-            font-weight: bold;
+    gap: 6px;
 
-        }
+}
 
-        tr:hover td { background: #fafbff; }
+.action-buttons button {
 
-        .status {
+    padding: 7px 10px;
 
-            display: inline-block;
+    font-size: 12px;
 
-            padding: 5px 11px;
+}
 
-            border-radius: 20px;
+.edit-btn { background: #4263eb; }
 
-            font-size: 12px;
+.return-btn { background: #16a34a; }
 
-        }
+.delete-btn { background: #dc2626; }
 
-        .borrowed {
+.edit-btn:hover { background: #304fc5; }
 
-            background: #fff0d9;
+.return-btn:hover { background: #15803d; }
 
-            color: #b66a00;
+.delete-btn:hover { background: #b91c1c; }
 
-        }
+.error-panel {
 
-        .returned {
+    display: none;
 
-            background: #dcfce7;
+    background: #fff0f0;
 
-            color: #16803c;
+    border: 1px solid #ffbcbc;
 
-        }
+    color: #b42318;
 
-        .error-panel {
+    padding: 15px;
 
-            display: none;
+    border-radius: 10px;
 
-            background: #fff0f0;
+    margin-bottom: 15px;
 
-            border: 1px solid #ffbcbc;
+    overflow-wrap: anywhere;
 
-            color: #b42318;
+}
 
-            padding: 15px;
+.error-panel h3 { margin: 0 0 8px; }
 
-            border-radius: 10px;
+.loading, .empty {
 
-            margin-bottom: 15px;
+    text-align: center;
 
-            overflow-wrap: anywhere;
+    padding: 30px;
 
-        }
+    color: #718096;
 
-        .error-panel h3 { margin: 0 0 8px; }
+}
 
-        .loading, .empty {
+.footer {
 
-            text-align: center;
+    text-align: center;
 
-            padding: 30px;
+    color: #94a3b8;
 
-            color: #718096;
+    font-size: 12px;
 
-        }
+    margin-top: 20px;
 
-        .footer {
+}
 
-            text-align: center;
+@media (max-width: 600px) {
 
-            color: #94a3b8;
+    body { padding: 12px; }
 
-            font-size: 12px;
+    .header { padding: 18px; }
 
-            margin-top: 20px;
+    h1 { font-size: 21px; }
 
-        }
+    .table-card { padding: 10px; }
 
-        @media (max-width: 600px) {
+}
 
-            body { padding: 12px; }
-
-            .header { padding: 18px; }
-
-            h1 { font-size: 21px; }
-
-            .table-card { padding: 10px; }
-
-        }
-
-    </style>
+</style>
 
 </head>
 
@@ -378,11 +368,11 @@
 
     </div>
 
-    <!-- ฟอร์มเพิ่มรายการยืม -->
+    <!-- ฟอร์มเพิ่มและแก้ไขรายการ -->
 
     <div class="form-card">
 
-        <h2>📝 เพิ่มรายการยืมอุปกรณ์</h2>
+        <h2 id="formTitle">📝 เพิ่มรายการยืมอุปกรณ์</h2>
 
         <form id="borrowForm" novalidate>
 
@@ -425,6 +415,24 @@
             <button type="submit" id="saveBtn">
 
                 💾 บันทึกข้อมูล
+
+            </button>
+
+            <button
+
+                type="button"
+
+                id="cancelBtn"
+
+                class="cancel-btn"
+
+                style="display:none"
+
+                onclick="cancelEdit()"
+
+            >
+
+                ยกเลิก
 
             </button>
 
@@ -472,6 +480,8 @@
 
                         <th>วันที่สร้างรายการ</th>
 
+                        <th>จัดการ</th>
+
                     </tr>
 
                 </thead>
@@ -480,7 +490,7 @@
 
                     <tr>
 
-                        <td colspan="5" class="loading">
+                        <td colspan="6" class="loading">
 
                             กำลังโหลดข้อมูล...
 
@@ -506,137 +516,189 @@
 
 <script>
 
-    // Supabase Configuration
+// Supabase Configuration
 
-    const SUPABASE_URL =
+const SUPABASE_URL =
 
-        "https://gyfoiumdrcmnlhbjawjc.supabase.co";
+    "https://gyfoiumdrcmnlhbjawjc.supabase.co";
 
-    const SUPABASE_KEY =
+const SUPABASE_KEY =
 
-        "sb_publishable_KRGcjLtdOYPSomF_rSr6Qw_WOjQTjtx";
+    "sb_publishable_KRGcjLtdOYPSomF_rSr6Qw_WOjQTjtx";
 
-    // แสดง Error บนหน้าจอ
+// เก็บ ID ของรายการที่กำลังแก้ไข
 
-    function showError(message) {
+let editingId = null;
 
-        const panel = document.getElementById("errorPanel");
+// Headers สำหรับ Supabase
 
-        const errorMessage = document.getElementById("errorMessage");
+function getHeaders(extra = {}) {
 
-        errorMessage.textContent = message;
+    return {
 
-        panel.style.display = "block";
+        "apikey": SUPABASE_KEY,
+
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+
+        "Content-Type": "application/json",
+
+        ...extra
+
+    };
+
+}
+
+// แสดง Error
+
+function showError(message) {
+
+    document.getElementById("errorMessage").textContent = message;
+
+    document.getElementById("errorPanel").style.display = "block";
+
+}
+
+// ซ่อน Error
+
+function hideError() {
+
+    document.getElementById("errorPanel").style.display = "none";
+
+}
+
+// ป้องกัน HTML Injection
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+
+        "<": "&lt;",
+
+        ">": "&gt;",
+
+        '"': "&quot;",
+
+        "'": "&#039;"
+
+    })[char]);
+
+}
+
+// แปลงวันที่
+
+function formatDate(date) {
+
+    if (!date) return "-";
+
+    const parsedDate = new Date(date);
+
+    if (isNaN(parsedDate.getTime())) return "-";
+
+    return parsedDate.toLocaleString("th-TH", {
+
+        dateStyle: "medium",
+
+        timeStyle: "short"
+
+    });
+
+}
+
+// เพิ่มหรือแก้ไขรายการ
+
+document.getElementById("borrowForm")
+
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const itemInput = document.getElementById("item");
+
+    const borrowerInput = document.getElementById("borrower");
+
+    const itemError = document.getElementById("itemError");
+
+    const borrowerError = document.getElementById("borrowerError");
+
+    const saveBtn = document.getElementById("saveBtn");
+
+    const formMessage = document.getElementById("formMessage");
+
+    const item = itemInput.value.trim();
+
+    const borrower = borrowerInput.value.trim();
+
+    itemError.textContent = "";
+
+    borrowerError.textContent = "";
+
+    formMessage.textContent = "";
+
+    let isValid = true;
+
+    if (!item) {
+
+        itemError.textContent = "กรุณากรอกชื่ออุปกรณ์";
+
+        isValid = false;
 
     }
 
-    // ซ่อน Error
+    if (!borrower) {
 
-    function hideError() {
+        borrowerError.textContent = "กรุณากรอกชื่อผู้ยืม";
 
-        document.getElementById("errorPanel").style.display = "none";
-
-    }
-
-    // ป้องกัน HTML Injection
-
-    function escapeHTML(value) {
-
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-
-            "&": "&amp;",
-
-            "<": "&lt;",
-
-            ">": "&gt;",
-
-            '"': "&quot;",
-
-            "'": "&#039;"
-
-        })[char]);
+        isValid = false;
 
     }
 
-    // แปลงวันที่
+    if (!isValid) return;
 
-    function formatDate(date) {
+    saveBtn.disabled = true;
 
-        if (!date) return "-";
+    saveBtn.textContent = "กำลังบันทึก...";
 
-        const parsedDate = new Date(date);
+    try {
 
-        if (isNaN(parsedDate.getTime())) return "-";
+        let response;
 
-        return parsedDate.toLocaleString("th-TH", {
+        if (editingId !== null) {
 
-            dateStyle: "medium",
+            // UPDATE แก้ไขข้อมูลเดิม
 
-            timeStyle: "short"
+            response = await fetch(
 
-        });
+                `${SUPABASE_URL}/rest/v1/borrow?id=eq.${encodeURIComponent(editingId)}`,
 
-    }
+                {
 
-    // เพิ่มรายการยืมอุปกรณ์
+                    method: "PATCH",
 
-    document.getElementById("borrowForm").addEventListener("submit", async function(event) {
+                    headers: getHeaders({
 
-        event.preventDefault();
+                        "Prefer": "return=minimal"
 
-        const itemInput = document.getElementById("item");
+                    }),
 
-        const borrowerInput = document.getElementById("borrower");
+                    body: JSON.stringify({
 
-        const itemError = document.getElementById("itemError");
+                        item: item,
 
-        const borrowerError = document.getElementById("borrowerError");
+                        borrower: borrower
 
-        const saveBtn = document.getElementById("saveBtn");
+                    })
 
-        const formMessage = document.getElementById("formMessage");
+                }
 
-        const item = itemInput.value.trim();
+            );
 
-        const borrower = borrowerInput.value.trim();
+        } else {
 
-        // ล้างข้อความเตือนเดิม
+            // INSERT เพิ่มข้อมูลใหม่
 
-        itemError.textContent = "";
-
-        borrowerError.textContent = "";
-
-        formMessage.textContent = "";
-
-        // ตรวจสอบข้อมูล
-
-        let isValid = true;
-
-        if (!item) {
-
-            itemError.textContent = "กรุณากรอกชื่ออุปกรณ์";
-
-            isValid = false;
-
-        }
-
-        if (!borrower) {
-
-            borrowerError.textContent = "กรุณากรอกชื่อผู้ยืม";
-
-            isValid = false;
-
-        }
-
-        if (!isValid) return;
-
-        saveBtn.disabled = true;
-
-        saveBtn.textContent = "กำลังบันทึก...";
-
-        try {
-
-            const response = await fetch(
+            response = await fetch(
 
                 `${SUPABASE_URL}/rest/v1/borrow`,
 
@@ -644,17 +706,11 @@
 
                     method: "POST",
 
-                    headers: {
-
-                        "apikey": SUPABASE_KEY,
-
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
-
-                        "Content-Type": "application/json",
+                    headers: getHeaders({
 
                         "Prefer": "return=minimal"
 
-                    },
+                    }),
 
                     body: JSON.stringify({
 
@@ -670,207 +726,335 @@
 
             );
 
-            if (!response.ok) {
-
-                const errorData = await response.json();
-
-                throw new Error(
-
-                    errorData.message ||
-
-                    errorData.details ||
-
-                    `HTTP Error: ${response.status}`
-
-                );
-
-            }
-
-            // บันทึกสำเร็จ
-
-            document.getElementById("borrowForm").reset();
-
-            formMessage.style.color = "#16803c";
-
-            formMessage.textContent = "บันทึกข้อมูลสำเร็จ!";
-
-            hideError();
-
-            // โหลดรายการใหม่
-
-            await loadData();
-
-        } catch (error) {
-
-            console.error("Insert Error:", error);
-
-            formMessage.style.color = "#b42318";
-
-            formMessage.textContent = "บันทึกข้อมูลไม่สำเร็จ";
-
-            showError(error.message);
-
-        } finally {
-
-            saveBtn.disabled = false;
-
-            saveBtn.textContent = "💾 บันทึกข้อมูล";
-
         }
 
-    });
+        if (!response.ok) {
 
-    // โหลดข้อมูลจาก Supabase
+            const errorData = await response.json();
 
-    async function loadData() {
+            throw new Error(
 
-        const tbody = document.getElementById("tableBody");
+                errorData.message ||
 
-        const count = document.getElementById("totalCount");
+                errorData.details ||
 
-        const refreshBtn = document.getElementById("refreshBtn");
-
-        refreshBtn.disabled = true;
-
-        refreshBtn.textContent = "กำลังโหลด...";
-
-        hideError();
-
-        tbody.innerHTML = `
-
-            <tr>
-
-                <td colspan="5" class="loading">
-
-                    กำลังโหลดข้อมูล...
-
-                </td>
-
-            </tr>
-
-        `;
-
-        try {
-
-            const response = await fetch(
-
-                `${SUPABASE_URL}/rest/v1/borrow?select=id,item,borrower,status,created_at&order=created_at.desc`,
-
-                {
-
-                    method: "GET",
-
-                    headers: {
-
-                        "apikey": SUPABASE_KEY,
-
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
-
-                        "Content-Type": "application/json"
-
-                    }
-
-                }
+                `HTTP Error: ${response.status}`
 
             );
 
-            if (!response.ok) {
+        }
 
-                const errorData = await response.json();
+        const wasEditing = editingId !== null;
 
-                throw new Error(
+        cancelEdit();
 
-                    errorData.message ||
+        formMessage.style.color = "#16803c";
 
-                    errorData.details ||
+        formMessage.textContent = wasEditing
 
-                    `HTTP Error: ${response.status}`
+            ? "แก้ไขข้อมูลสำเร็จ!"
 
-                );
+            : "บันทึกข้อมูลสำเร็จ!";
+
+        hideError();
+
+        await loadData();
+
+    } catch (error) {
+
+        console.error("Save Error:", error);
+
+        formMessage.style.color = "#b42318";
+
+        formMessage.textContent = "บันทึกข้อมูลไม่สำเร็จ";
+
+        showError(error.message);
+
+    } finally {
+
+        saveBtn.disabled = false;
+
+        saveBtn.textContent = editingId !== null
+
+            ? "💾 บันทึกการแก้ไข"
+
+            : "💾 บันทึกข้อมูล";
+
+    }
+
+});
+
+// เปิดฟอร์มแก้ไข พร้อมข้อมูลเดิม
+
+function editRecord(id, item, borrower) {
+
+    editingId = id;
+
+    document.getElementById("item").value = item;
+
+    document.getElementById("borrower").value = borrower;
+
+    document.getElementById("formTitle").textContent =
+
+        "✏️ แก้ไขรายการยืมอุปกรณ์";
+
+    document.getElementById("saveBtn").textContent =
+
+        "💾 บันทึกการแก้ไข";
+
+    document.getElementById("cancelBtn").style.display =
+
+        "inline-block";
+
+    document.getElementById("itemError").textContent = "";
+
+    document.getElementById("borrowerError").textContent = "";
+
+    document.getElementById("formMessage").textContent = "";
+
+    document.getElementById("borrowForm").scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "center"
+
+    });
+
+}
+
+// ยกเลิกการแก้ไข
+
+function cancelEdit() {
+
+    editingId = null;
+
+    document.getElementById("borrowForm").reset();
+
+    document.getElementById("formTitle").textContent =
+
+        "📝 เพิ่มรายการยืมอุปกรณ์";
+
+    document.getElementById("saveBtn").textContent =
+
+        "💾 บันทึกข้อมูล";
+
+    document.getElementById("cancelBtn").style.display =
+
+        "none";
+
+    document.getElementById("itemError").textContent = "";
+
+    document.getElementById("borrowerError").textContent = "";
+
+    document.getElementById("formMessage").textContent = "";
+
+}
+
+// เปลี่ยนสถานะเป็นคืนแล้ว
+
+async function returnRecord(id) {
+
+    if (!confirm("ยืนยันว่ารายการนี้คืนแล้วใช่หรือไม่?")) {
+
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch(
+
+            `${SUPABASE_URL}/rest/v1/borrow?id=eq.${encodeURIComponent(id)}`,
+
+            {
+
+                method: "PATCH",
+
+                headers: getHeaders({
+
+                    "Prefer": "return=minimal"
+
+                }),
+
+                body: JSON.stringify({
+
+                    status: "คืนแล้ว"
+
+                })
 
             }
 
-            const data = await response.json();
+        );
 
-            count.textContent = data.length;
+        if (!response.ok) {
 
-            if (data.length === 0) {
+            const errorData = await response.json();
 
-                tbody.innerHTML = `
+            throw new Error(
 
-                    <tr>
+                errorData.message ||
 
-                        <td colspan="5" class="empty">
+                errorData.details ||
 
-                            ยังไม่มีข้อมูลการยืมอุปกรณ์
+                `HTTP Error: ${response.status}`
 
-                        </td>
+            );
 
-                    </tr>
+        }
 
-                `;
+        alert("เปลี่ยนสถานะเป็นคืนแล้วเรียบร้อย!");
 
-                return;
+        hideError();
+
+        await loadData();
+
+    } catch (error) {
+
+        console.error("Return Error:", error);
+
+        showError(error.message);
+
+    }
+
+}
+
+// ลบรายการ
+
+async function deleteRecord(id) {
+
+    if (!confirm("คุณต้องการลบรายการนี้ใช่หรือไม่?")) {
+
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch(
+
+            `${SUPABASE_URL}/rest/v1/borrow?id=eq.${encodeURIComponent(id)}`,
+
+            {
+
+                method: "DELETE",
+
+                headers: getHeaders({
+
+                    "Prefer": "return=minimal"
+
+                })
 
             }
 
-            tbody.innerHTML = data.map(row => {
+        );
 
-                const status = String(row.status ?? "");
+        if (!response.ok) {
 
-                let statusClass = "";
+            const errorData = await response.json();
 
-                if (status === "ยืมอยู่") {
+            throw new Error(
 
-                    statusClass = "borrowed";
+                errorData.message ||
 
-                } else if (status === "คืนแล้ว") {
+                errorData.details ||
 
-                    statusClass = "returned";
+                `HTTP Error: ${response.status}`
 
-                }
+            );
 
-                return `
+        }
 
-                    <tr>
+        alert("ลบรายการสำเร็จ!");
 
-                        <td>${escapeHTML(row.id)}</td>
+        hideError();
 
-                        <td>${escapeHTML(row.item)}</td>
+        await loadData();
 
-                        <td>${escapeHTML(row.borrower)}</td>
+    } catch (error) {
 
-                        <td>
+        console.error("Delete Error:", error);
 
-                            <span class="status ${statusClass}">
+        showError(error.message);
 
-                                ${escapeHTML(status)}
+    }
 
-                            </span>
+}
 
-                        </td>
+// โหลดข้อมูลจาก Supabase
 
-                        <td>${escapeHTML(formatDate(row.created_at))}</td>
+async function loadData() {
 
-                    </tr>
+    const tbody = document.getElementById("tableBody");
 
-                `;
+    const count = document.getElementById("totalCount");
 
-            }).join("");
+    const refreshBtn = document.getElementById("refreshBtn");
 
-        } catch (error) {
+    refreshBtn.disabled = true;
 
-            console.error("Supabase Error:", error);
+    refreshBtn.textContent = "กำลังโหลด...";
 
-            count.textContent = "0";
+    hideError();
+
+    tbody.innerHTML = `
+
+        <tr>
+
+            <td colspan="6" class="loading">
+
+                กำลังโหลดข้อมูล...
+
+            </td>
+
+        </tr>
+
+    `;
+
+    try {
+
+        const response = await fetch(
+
+            `${SUPABASE_URL}/rest/v1/borrow?select=id,item,borrower,status,created_at&order=created_at.desc`,
+
+            {
+
+                method: "GET",
+
+                headers: getHeaders()
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            const errorData = await response.json();
+
+            throw new Error(
+
+                errorData.message ||
+
+                errorData.details ||
+
+                `HTTP Error: ${response.status}`
+
+            );
+
+        }
+
+        const data = await response.json();
+
+        count.textContent = data.length;
+
+        if (data.length === 0) {
 
             tbody.innerHTML = `
 
                 <tr>
 
-                    <td colspan="5" class="empty">
+                    <td colspan="6" class="empty">
 
-                        ไม่สามารถโหลดข้อมูลได้
+                        ยังไม่มีข้อมูลการยืมอุปกรณ์
 
                     </td>
 
@@ -878,21 +1062,143 @@
 
             `;
 
-            showError(error.message);
-
-        } finally {
-
-            refreshBtn.disabled = false;
-
-            refreshBtn.textContent = "↻ รีเฟรชข้อมูล";
+            return;
 
         }
 
+        tbody.innerHTML = data.map(row => {
+
+            const status = String(row.status ?? "");
+
+            let statusClass = "";
+
+            if (status === "ยืมอยู่") {
+
+                statusClass = "borrowed";
+
+            } else if (status === "คืนแล้ว") {
+
+                statusClass = "returned";
+
+            }
+
+            return `
+
+                <tr>
+
+                    <td>${escapeHTML(row.id)}</td>
+
+                    <td>${escapeHTML(row.item)}</td>
+
+                    <td>${escapeHTML(row.borrower)}</td>
+
+                    <td>
+
+                        <span class="status ${statusClass}">
+
+                            ${escapeHTML(status)}
+
+                        </span>
+
+                    </td>
+
+                    <td>${escapeHTML(formatDate(row.created_at))}</td>
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <button
+
+                                class="edit-btn"
+
+                                onclick='editRecord(
+
+                                    ${JSON.stringify(row.id)},
+
+                                    ${JSON.stringify(String(row.item ?? ""))},
+
+                                    ${JSON.stringify(String(row.borrower ?? ""))}
+
+                                )'
+
+                            >
+
+                                ✏️ แก้ไข
+
+                            </button>
+
+                            <button
+
+                                class="return-btn"
+
+                                onclick='returnRecord(${JSON.stringify(row.id)})'
+
+                                ${status === "คืนแล้ว" ? "disabled" : ""}
+
+                            >
+
+                                ✓ คืนแล้ว
+
+                            </button>
+
+                            <button
+
+                                class="delete-btn"
+
+                                onclick='deleteRecord(${JSON.stringify(row.id)})'
+
+                            >
+
+                                🗑 ลบ
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        console.error("Supabase Error:", error);
+
+        count.textContent = "0";
+
+        tbody.innerHTML = `
+
+            <tr>
+
+                <td colspan="6" class="empty">
+
+                    ไม่สามารถโหลดข้อมูลได้
+
+                </td>
+
+            </tr>
+
+        `;
+
+        showError(error.message);
+
+    } finally {
+
+        refreshBtn.disabled = false;
+
+        refreshBtn.textContent = "↻ รีเฟรชข้อมูล";
+
     }
 
-    // โหลดข้อมูลเมื่อเปิดหน้าเว็บ
+}
 
-    loadData();
+// โหลดข้อมูลเมื่อเปิดหน้าเว็บ
+
+loadData();
 
 </script>
 
